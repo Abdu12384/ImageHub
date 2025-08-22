@@ -7,10 +7,12 @@ import { Provider } from 'react-redux'
 import { store } from './store/store'
 import { PersistGate } from 'redux-persist/integration/react'
 import { persistor } from './store/store'
+import { ErrorBoundary } from './utils/ErrorHandler/ErrorBoundary.tsx'
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <ErrorBoundary>
      <QueryClientProvider client={queryClient}>
             <Provider store={store}>
                <PersistGate loading={null} persistor={persistor}>
@@ -18,5 +20,6 @@ createRoot(document.getElementById('root')!).render(
                </PersistGate>
             </Provider>
      </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>,
 )

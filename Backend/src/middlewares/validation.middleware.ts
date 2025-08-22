@@ -6,7 +6,7 @@ export const validateDto = (DtoClass: any) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     const dtoObject = plainToInstance(DtoClass, req.body,{excludeExtraneousValues:true});
     const errors = await validate(dtoObject);
-
+    console.log('errors',errors)
     if (errors.length > 0) {
       return res.status(400).json({
         message: "Validation failed",
@@ -17,7 +17,7 @@ export const validateDto = (DtoClass: any) => {
       });
     }
 
-    req.body = dtoObject; // validated and transformed
+    req.body = dtoObject; 
     next();
   };
 };

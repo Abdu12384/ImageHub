@@ -1,98 +1,87 @@
 "use client"
-import { motion } from "framer-motion"
+
+import { Menu, LogOut } from 'lucide-react'
 import { Button } from "@/components/ui/button"
-import { MenuIcon } from "lucide-react"
-import { useSelector } from "react-redux"
-import type { RootState } from "@/store/store"
-import { useNavigate } from "react-router-dom"
-import { useLogoutMutation } from "@/features/auth/hooks/UserCustomHook"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar" // Added import
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu" // Added imports
-import { useAppDispatch } from "@/store/store"
-import { logout } from "@/store/slice/userSliece"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '@/store/store'
+import { useLogoutMutation } from '@/features/auth/hooks/UserCustomHook'
+import { logout } from '@/store/slice/userSliece'
 
 interface NavbarProps {
   onSidebarToggle: () => void
 }
 
 export function Navbar({ onSidebarToggle }: NavbarProps) {
-  const isAuthenticated = useSelector((state: RootState) => state.user.isAuthenticated)
-  const user = useSelector((state: RootState) => state.user.user)
-  const navigate = useNavigate()
+  const user = useSelector((state:RootState) => state.user.user)
+  const userInitial = user?.name.charAt(0).toUpperCase()
   const logoutMutation = useLogoutMutation()
-  const dispatch = useAppDispatch()
+  const dispatch = useDispatch()
 
-  const userInitial = user ? user.name.charAt(0).toUpperCase() : "" // Get first letter for avatar
-
-  const handleLoginLogout = () => {
-    if (isAuthenticated) {
-      logoutMutation.mutate(undefined, {
+  const handleLogout = () => {
+     logoutMutation.mutate(
+      undefined,
+      {
         onSuccess: () => {
-          dispatch(logout())
+          setTimeout(() => {
+            dispatch(logout())
+          }, 1000)
         },
         onError: (error) => {
-          console.error("Logout failed", error)
-        },
-      })
-    } else {
-      navigate("/login")
-    }
+          console.error('Logout failed', error)
+        }
+      }
+     )
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-gradient-to-r from-gray-950 via-gray-900 to-black backdrop-blur-md border-b border-emerald-500/30 shadow-lg">
-      <div className="flex h-16 items-center justify-between px-4 md:px-6">
-        {/* Group toggle button and logo for left alignment */}
-        <div className="flex items-center gap-2">
+    <nav className="bg-gradient-to-r from-slate-50 via-blue-50 to-indigo-50 shadow-md border-b border-gray-200 px-6 py-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-6">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
-            className="text-white hover:bg-gray-700/50 -ml-2" // Added -ml-2 for tighter left alignment
             onClick={onSidebarToggle}
-            aria-label="Toggle sidebar menu"
+            className="hover:bg-blue-100 hover:text-blue-700 border-blue-200 bg-white text-blue-600 transition-all duration-200 shadow-sm"
           >
-            <MenuIcon className="h-6 w-6" />
+            <Menu className="h-5 w-5" />
           </Button>
-          <a
-            href="/"
-            className="flex items-center gap-2 text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 to-teal-400 bg-clip-text text-transparent"
-          >
-            Minilink
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-5 h-5 bg-white rounded-md opacity-90"></div>
+            </div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight">
+              ImageHub
+            </h1>
+          </div>
         </div>
-        <nav className="hidden md:flex items-center gap-8">
-          {isAuthenticated ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                  <Avatar className="h-8 w-8">
-                    <AvatarFallback className="bg-emerald-500 text-white">{userInitial}</AvatarFallback>
-                  </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuItem onClick={handleLoginLogout}>
-                  <span>Logout</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            >
+
+        <div className="flex items-center gap-4">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
               <Button
-                variant="default"
-                className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-2 px-6 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-base"
-                onClick={handleLoginLogout}
+                variant="ghost"
+                className="relative h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl"
               >
-                Login
+                {userInitial}
               </Button>
-            </motion.div>
-          )}
-        </nav>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56 bg-white backdrop-blur-sm border-gray-200 shadow-xl" align="end">
+              <div className="px-3 py-2 border-b border-gray-100">
+                <p className="text-sm font-medium text-gray-900">{user?.name}</p>
+                <p className="text-xs text-gray-500">{user?.email}</p>
+              </div>
+              <DropdownMenuItem
+                onClick={handleLogout}
+                className="text-red-600 hover:text-red-700 hover:bg-red-50 cursor-pointer"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
-    </header>
+    </nav>
   )
 }

@@ -6,7 +6,6 @@ import dotenv from 'dotenv';
 import { connectDB } from './config/database';
 import morgan from 'morgan';
 import { authRoutes } from './routes/auth.routes';
-import { urlRoutes } from './routes/url.routes';
 import { userRoutes } from './routes/user.routes';
 
 
@@ -14,6 +13,7 @@ dotenv.config();
 connectDB();
 const app = express();
 app.use(cookieParser())
+app.use(express.urlencoded({ extended: true })); 
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(cors({
@@ -24,7 +24,6 @@ app.use(cors({
 }));
 
 
-app.use('/',urlRoutes)
 app.use('/auth',authRoutes)
 app.use('/user',userRoutes)
 

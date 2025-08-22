@@ -20,7 +20,7 @@ export class AuthService implements IAuthService {
   ) {}
 
   async register(data: IUser): Promise<IUser> {
-    const user = await this._userRepository.findByEmail(data.email);
+    const user = await this._userRepository.findByEmail(data.email);                              
     if (user) {
       throw new CustomError(
         SUCCESS_MESSAGES.USER_ALREADY_EXISTS,
@@ -100,4 +100,28 @@ export class AuthService implements IAuthService {
 
     return { newAccessToken };
   }
+
+
+  async resetPassword(email: string): Promise<IUser> {
+    const user = await this._userRepository.findByEmail(email);
+    if (!user) {
+      throw new CustomError(ERROR_MESSAGES.USER_NOT_FOUND,HTTP_STATUS.NOT_FOUND);
+    }
+    const payload: CustomJwtPayload = {
+      id: user.id,
+      email: user.email,
+    };
+    const access_token = createAccessToken(payload);
+    const refresh_token = createRefreshToken(payload);
+    await this._userRepository.update({_id:user.id}, { refreshToken: refresh_token });
+    return user;
+    
+  }
+
+
+
+
+
+
+
 }

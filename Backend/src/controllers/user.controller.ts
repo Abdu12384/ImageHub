@@ -5,6 +5,7 @@ import { HTTP_STATUS } from "../constants/statusCode";
 import { handleErrorResponse } from "../utils/error.handler";
 import { Response ,Request} from "express";
 import { CustomRequest } from "../utils/jwt";
+import { SUCCESS_MESSAGES } from "../constants/message";
 
 
 
@@ -25,6 +26,26 @@ export class UserController implements IUserController{
             res.status(HTTP_STATUS.OK).json({
                 success:true,
                 user
+            })
+        } catch (error) {
+            handleErrorResponse(res,error)
+        }
+    }
+
+
+    async resetPassword(req:Request,res:Response):Promise<void>{
+        try {
+            const {currentPassword,newPassword} = req.body;
+            const {id} = (req as unknown as CustomRequest).user;
+            const user = await this._userService.resetPassword(
+                id,
+                currentPassword,
+                newPassword
+            );
+            res.status(HTTP_STATUS.OK).json({
+                success:true,
+                message:SUCCESS_MESSAGES.PASSWORD_RESET,
+                user,
             })
         } catch (error) {
             handleErrorResponse(res,error)

@@ -19,11 +19,11 @@ export default function HomePage() {
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
         />
-        <main className="flex-1 flex flex-col items-center justify-start py-8 px-4">
+        <main className="flex-1 min-h-screen bg-background py-8">
           {" "}
           <Outlet /> 
         </main>
-      </div>
+       </div>
     </div>
   )
 }

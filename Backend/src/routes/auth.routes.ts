@@ -22,6 +22,7 @@ class AuthRoutes {
     this.router.post("/refresh-token",  (req: Request, res: Response) => {
       authController.getRefreshToken(req, res);
     });
+
   }
 }
 

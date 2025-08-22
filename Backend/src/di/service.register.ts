@@ -3,8 +3,8 @@ import { IAuthService } from "../interface/serviceInterface/auth.service.interfa
 import { AuthService } from "../services/auth.service";
 import { IUserService } from "../interface/serviceInterface/user.service.interface";
 import { UserService } from "../services/user.service";
-import { IUrlService } from "../interface/serviceInterface/url-service.interface";
-import { UrlService } from "../services/url.service";
+import { IImageService } from "../interface/serviceInterface/image.service.interface";
+import { ImageService } from "../services/image.service";
 
 export class serviceRegister {
   static registerService(): void {
@@ -16,8 +16,9 @@ export class serviceRegister {
       useClass: UserService,
     });
 
-    container.register<IUrlService>("IUrlService", {
-      useClass: UrlService,
+    container.register<IImageService>("IImageService", {
+      useClass: ImageService,
     });
+
   }
 }

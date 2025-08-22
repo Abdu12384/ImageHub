@@ -1,8 +1,8 @@
 import { container } from "tsyringe";
 import { IUserRepository } from "../interface/repositoryInterface/user-repository.interface";
 import { UserRepository } from "../repositories/user.repository";
-import { IUrlRepository } from "../interface/repositoryInterface/url-repository.interface";
-import { UrlRepository } from "../repositories/url.repository";
+import { IImageRepository } from "../interface/repositoryInterface/image-repository.interface";
+import { ImageRepository } from "../repositories/image.repositroy";
 
 
 
@@ -13,8 +13,8 @@ export class repositoryRegister {
           useClass: UserRepository,
         });
 
-        container.register<IUrlRepository>("IUrlRepository", {
-          useClass: UrlRepository,
+        container.register<IImageRepository>("IImageRepository", {
+          useClass: ImageRepository,
         });
     }
 }

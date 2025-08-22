@@ -16,6 +16,7 @@ export const SUCCESS_MESSAGES = {
 	FETCHED: "Data fetched successfully",
   TOKEN_VALID: "Token is valid",
   SESSION_RENEWED: "Session renewed successfully",
+	PASSWORD_RESET: "Password reset successfully",
 };
 
 
@@ -40,4 +41,5 @@ export const ERROR_MESSAGES = {
   TOKEN_INVALID_REUSED: "Token is invalid or reused",
   TOKEN_EXPIRED: "Token is expired",
 	URL_ALREADY_EXISTS: "URL already exists",
+	PASSWORD_SAME: "New password cannot be the same as the old password",
 };

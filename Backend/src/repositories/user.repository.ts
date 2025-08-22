@@ -1,5 +1,5 @@
 import { injectable } from "tsyringe";
-import { IUser, UserDocument } from "../entities/user.entity";
+import { UserDocument } from "../entities/user.entity";
 import { IUserRepository } from "../interface/repositoryInterface/user-repository.interface";
 import { UserModel } from "../models/user.model";
 import { BaseRepository } from "./base.repository";

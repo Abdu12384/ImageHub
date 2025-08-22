@@ -5,8 +5,8 @@ import { AuthController } from "../controllers/auth.controller";
 import { IAuthController } from "../interface/controllerInterface/auth-controller.interface";
 import { IUserController } from "../interface/controllerInterface/user-controller.interface";
 import { UserController } from "../controllers/user.controller";
-import { IUrlController } from "../interface/controllerInterface/url-controller.interface";
-import { UrlController } from "../controllers/url.controller";
+import { ImageController } from "../controllers/image.controller";
+import { IImageController } from "../interface/controllerInterface/image-controller.interface";
 
 
 export class DependencyInjection{
@@ -20,4 +20,6 @@ export class DependencyInjection{
  
 export const authController = container.resolve<IAuthController>(AuthController);   
 export const userController = container.resolve<IUserController>(UserController); 
-export const urlController = container.resolve<IUrlController>(UrlController); 
+export const imageController = container.resolve<IImageController>(ImageController);
+
+

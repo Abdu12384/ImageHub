@@ -1,9 +1,10 @@
 "use client"
+
+import { X, ImageIcon, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
-import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { useIsMobile } from "@/hooks/use-mobile"
-import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils"
+import { Link } from "react-router-dom"
+
 
 interface SidebarProps {
   isOpen: boolean
@@ -11,77 +12,55 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const isMobile = useIsMobile()
 
-  const navLinks = (
-    <>
-      <Link
-        to="/"
-        className="text-gray-300 hover:text-emerald-400 transition-colors text-lg font-medium py-2"
-        onClick={onClose}
-      >
-        Dashboard
-      </Link>
-      <Link
-        to="/profile"
-        className="text-gray-300 hover:text-emerald-400 transition-colors text-lg font-medium py-2"
-        onClick={onClose}
-      >
-        Profile
-      </Link>
-    </>
-  )
+  console.log("[v0] Sidebar isOpen:", isOpen)
 
-  if (isMobile) {
-    return (
-      <Sheet open={isOpen} onOpenChange={onClose}>
-        <SheetContent
-          side="left"
-          className="w-64 bg-gray-900/95 backdrop-blur-lg border-r border-gray-700/50 z-50 flex flex-col p-6"
-        >
-          <div className="flex justify-between items-center mb-8">
-            <Link
-              to="/"
-              className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 to-teal-400 bg-clip-text text-transparent"
-              onClick={onClose}
-            >
-              Minilink
-            </Link>
-            <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close sidebar">
-              <XIcon className="h-6 w-6 text-white" />
-            </Button>
-          </div>
-          <nav className="flex flex-col gap-4">
-            {navLinks}
-          </nav>
-        </SheetContent>
-      </Sheet>
-    )
-  }
+  const menuItems = [
+    { id: "gallery", label: "Gallery", icon: ImageIcon, path: "/" },
+    { id: "profile", label: "Profile", icon: User, path: "/profile" },
+  ]
 
-  // Desktop Sidebar
   return (
-    <aside
-      className={`hidden md:flex fixed top-0 left-0 flex-col h-screen bg-transparent backdrop-blur-lg border-r border-gray-700/50 transition-all duration-300 ease-in-out z-40 ${
-        isOpen ? "w-64 p-6" : "w-0 overflow-hidden p-0"
-      }`}
-    >
-      {/* Inner container for content to apply opacity transition */}
-      <div
-        className={`flex flex-col h-full transition-opacity duration-300 ease-in-out ${
-          isOpen ? "opacity-100" : "opacity-0"
-        }`}
+    <>
+      {/* Overlay */}
+      {isOpen && <div className="fixed inset-0 bg-black/50 z-40" onClick={onClose} />}
+
+      {/* Sidebar */}
+      <aside
+        className={cn(
+          "fixed left-0 top-0 h-full w-64 bg-background/95 backdrop-blur-sm border-r border-border z-50 transform transition-transform duration-300 ease-in-out",
+          isOpen ? "translate-x-0" : "-translate-x-full",
+        )}
       >
-        <div className="flex justify-between items-center mb-8">
-          <Link
-            to="/"
-            className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 to-teal-400 bg-clip-text text-transparent"
-          >
-            Minilink
-          </Link>
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <h2 className="text-lg font-semibold">Menu</h2>
+          <Button variant="ghost" size="icon" onClick={onClose}>
+            <X className="h-5 w-5" />
+          </Button>
         </div>
-        <nav className="flex flex-col gap-4 flex-1">{navLinks}</nav>
-      </div>
-    </aside>
+
+        <nav className="p-4">
+          <ul className="space-y-2">
+            {menuItems.map((item) => {
+              const Icon = item.icon
+              const isActive = location.pathname === item.path
+              return (
+                <li key={item.id}>
+                  <Link to={item.path} onClick={onClose}>
+                    <Button
+                      variant={isActive ? "secondary" : "ghost"}
+                      className="w-full justify-start gap-3"
+                    >
+                      <Icon className="h-4 w-4" />
+                      {item.label}
+                    </Button>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      </aside>
+    </>
   )
 }

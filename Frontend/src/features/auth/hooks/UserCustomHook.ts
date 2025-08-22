@@ -1,6 +1,20 @@
 import { useMutation } from "@tanstack/react-query"
-import { getUserProfile, getAllUrls, userLogout, shortenUrl, deleteUrl } from "../service/userService"
+import { getUserProfile, userLogout, addImage, uploadImageCloudinary, getAllImages, deleteImage, updateImageOrder, resetPassword, updateImage } from "../service/userService"
 
+
+
+
+
+
+
+
+export const useUploadeImageToCloudinaryMutation = () => {
+  return useMutation({
+      mutationFn: async (formData: FormData) => {
+          return await uploadImageCloudinary(formData)
+      },
+  })
+}
 
 
 
@@ -19,25 +33,41 @@ export const useLogoutMutation = () =>{
 }
 
 
-export const useGetAllUrlsMutation = () => {
+export const useAddImageMutation = () => {
   return useMutation({
-    mutationFn: (params: { limit: number; page: number }) => getAllUrls(params),
+    mutationFn: ({url,title}: {url:string,title:string}) => addImage(url,title),
+  })
+}
+
+export const useGetAllImagesMutation = () => {
+  return useMutation({
+    mutationFn: () => getAllImages(),
+  })
+}
+
+export const useDeleteImageMutation = () => {
+  return useMutation({
+    mutationFn: (id: string) => deleteImage(id),
   })
 }
 
 
-export const useShortenUrlMutation = () => {
+export const useUpdateImageOrderMutation = () => {
   return useMutation({
-    mutationFn: (url: string) => shortenUrl(url),
+    mutationFn: (order: { id: string; position: number }[]) => updateImageOrder(order),
   })
 }
 
-
-export const useDeleteUrlMutation = () => {
+export const useResetPasswordMutation = () => {
   return useMutation({
-    mutationFn: (id: string) => deleteUrl(id),
+    mutationFn: ({ currentPassword, newPassword }: { currentPassword: string, newPassword: string }) => resetPassword(currentPassword, newPassword),
   })
 }
+  
 
-
-
+export const useUpdateImageMutation = () => {
+  return useMutation({
+    mutationFn: ({ id, title,image }: { id: string, title: string,image:string }) => updateImage (id, title,image),
+  })
+}
+  
