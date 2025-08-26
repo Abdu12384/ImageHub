@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { Button } from "@/components/ui/button"
-import { Edit3, Trash2, Crop } from "lucide-react"
+import { Edit3, Trash2 } from "lucide-react"
 import { CLOUDINARY_BASE_URL } from "@/types/config/config"
 import type { IImage } from "@/types/config/image"
 import { ConfirmDialog } from "./ConfirmationModal"
@@ -35,7 +35,6 @@ export function GalleryCard({
   onDrop,
   onDragEnd,
   onEdit,
-  onCrop,
   onDelete,
   getImageHeight,
 }: GalleryCardProps) {
@@ -72,13 +71,6 @@ export function GalleryCard({
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
             <div className="flex gap-3">
-              <Button
-                size="sm"
-                className="h-10 w-10 p-0 bg-white/95 hover:bg-white text-gray-700 hover:text-gray-900 rounded-full shadow-lg backdrop-blur-sm"
-                onClick={() => onCrop(image)}
-              >
-                <Crop className="h-4 w-4" />
-              </Button>
 
               <Button
                 size="sm"
